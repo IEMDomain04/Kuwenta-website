@@ -13,124 +13,135 @@
 
 <body>
 
-  <!-- Header and Navigation Bar -->
-  <header class="site-header">
-    <nav class="container navigation" aria-label="Main navigation">
-      <a class="brand" href="#home">
-        <img class="app-icon" src="assets/kuwe-app-icon.png" alt="" width="40" height="40">
-        Kuwenta
-      </a>
-      <a href="#features">Features</a>
-    </nav>
-  </header>
+  <!-- The sticky header is bounded by the last feature in this wrapper. -->
+  <div class="feature-tour">
+    <header class="site-header">
+      <nav class="container navigation" aria-label="Main navigation">
+        <a class="brand" href="#home">
+          <img class="app-icon" src="assets/kuwe-app-icon.png" alt="" width="40" height="40">
+          Kuwenta
+        </a>
+        <ul class="feature-links">
+          <li><a href="#features"><span class="nav-short">Visuals</span><span class="nav-full">Visual Dashboard</span></a></li>
+          <li><a href="#insights"><span class="nav-short">Insights</span><span class="nav-full">Financial Insights</span></a></li>
+          <li><a href="#customize"><span class="nav-short">Customize</span><span class="nav-full">Customizable Dashboard</span></a></li>
+          <li><a href="#quick-entry">Quick Entry</a></li>
+          <li><a href="#money-management">Money<span class="nav-full"> Management</span></a></li>
+          <li><a href="#monthly-recap"><span class="nav-short">Recap</span><span class="nav-full">Monthly Recap</span></a></li>
+        </ul>
+      </nav>
+    </header>
 
 
-  <main id="home">
+    <main id="home">
 
-    <!-- Hero -->
-    <section class="container hero" aria-labelledby="hero-title">
-      <div class="hero-layout">
-        <!-- Header and Subheader -->
-        <div class="hero-copy">
-          <p class="hero-label"><strong lang="fil">kuwenta</strong> (koo-WEN-ta): Filipino for “to calculate” and “to value”</p>
-          <h1 id="hero-title">Your <span class="word-highlight">visual-first</span> personal finance app.</h1>
-          <p class="hero-subline">Track your <strong>income</strong> and <strong>expenses</strong>, discover <strong>meaningful insights</strong>, and <strong>customize</strong> how you see your money.</p>
+      <!-- Hero -->
+      <section class="container hero" aria-labelledby="hero-title">
+        <div id="hero-title" class="hero-layout">
+          <!-- Header and Subheader -->
+          <div class="hero-copy">
+            <h1>Your <span class="word-highlight">visual-first</span> personal finance app.</h1>
+            <p class="hero-subline">Track your <strong>income</strong> and <strong>expenses</strong>, discover <strong>meaningful insights</strong>, and <strong>customize</strong> how you see your money.</p>
 
-          <!-- Hero Actions -->
-          <div class="hero-actions">
-            <a class="button" href="#early-access">Early access</a>
-            <a class="button button-outline" href="#features">See how it works</a>
+            <!-- Hero Actions -->
+            <div class="hero-actions">
+              <a class="button" href="#early-access">Early access</a>
+              <a class="button button-outline" href="#features">See how it works</a>
+            </div>
+
+            <!-- Trust Strip -->
+            <ul class="hero-trust">
+              <li>Works offline</li>
+              <li>No sign-up</li>
+              <li>Stays on your phone</li>
+            </ul>
           </div>
 
-          <!-- Trust Strip -->
-          <ul class="hero-trust">
-            <li>Works offline</li>
-            <li>No sign-up</li>
-            <li>Stays on your phone</li>
+          <!-- Mockups -->
+          <img class="phone-mockup-screen" id="preview" src="assets/hero-image.png"
+            alt="Kuwenta’s dashboard on a phone with Kuwe peeking out beside it" width="1148" height="1491">
+        </div>
+      </section>
+
+      <!-- Two Meanings -->
+      <section class="container page-section meanings" id="meanings" aria-labelledby="meanings-title">
+        <h2 id="meanings-title">One word. Two meanings.</h2>
+        <p><span lang="fil">Kuwenta</span> (koo-WEN-ta) is a Filipino word that means both <span class="underline-highlight"><strong>calculation</strong></span> and <span class="underline-highlight"><strong>value</strong></span>. <br>See how much money you have and understand what it means to you.</p>
+      </section>
+
+      <!-- Keep the text first in the HTML so it stays above each mockup on mobile. -->
+      <section class="container page-section spotlight" id="features" aria-labelledby="visuals-title">
+        <div class="feature-copy">
+          <p class="feature-label">Visual Dashboard</p>
+          <h2 id="visuals-title">See your money <span class="underline-highlight">clearly</span>.</h2>
+          <p>See where your money goes with charts, spending heatmaps, and summaries of your income, expenses, and balances.</p>
+        </div>
+        <img class="feature-mockup" src="assets/visual-focus-image.png"
+          alt="Three Kuwenta screens showing charts, a spending heatmap, and financial summaries" width="1796" height="1700" loading="lazy">
+      </section>
+
+      <section class="container page-section spotlight spotlight-reverse" id="insights" aria-labelledby="insights-title">
+        <div class="feature-copy">
+          <p class="feature-label">Financial Insights</p>
+          <h2 id="insights-title">Numbers with <span class="underline-highlight">meaning</span>.</h2>
+          <p>See what changed in your spending and why it matters. Kuwenta calculates insights from your recorded transactions.</p>
+        </div>
+        <img class="feature-mockup" src="assets/insights-focus-image.png"
+          alt="Kuwenta’s insights list and a detailed savings goal insight" width="1365" height="1624" loading="lazy">
+      </section>
+
+      <section class="container page-section spotlight" id="customize" aria-labelledby="customize-title">
+        <div class="feature-copy">
+          <p class="feature-label">Customizable Dashboard</p>
+          <h2 id="customize-title">See what <span class="underline-highlight">matters</span> to you.</h2>
+          <p>Choose the charts and summaries you want, then arrange them to suit how you check your money.</p>
+        </div>
+        <img class="feature-mockup" src="assets/customize-visual-image.png"
+          alt="Kuwenta’s dashboard customization controls and chart choices" width="1419" height="1600" loading="lazy">
+      </section>
+
+      <section class="container page-section spotlight spotlight-reverse" id="quick-entry" aria-labelledby="quick-entry-title">
+        <div class="feature-copy">
+          <p class="feature-label">Quick Entry</p>
+          <h2 id="quick-entry-title">Less typing. <span class="underline-highlight">Easier</span> tracking.</h2>
+          <p>Type “Jeep 20 cash,” then review the suggested amount, category, and account before saving.</p>
+        </div>
+        <img class="feature-mockup" src="assets/quick-entry-image.png"
+          alt="A Quick Entry input screen beside the expense review form" width="1664" height="2195" loading="lazy">
+      </section>
+
+      <section class="container page-section spotlight" id="money-management" aria-labelledby="management-title">
+        <div class="feature-copy">
+          <p class="feature-label">Money Management</p>
+          <h2 id="management-title">All your money, <span class="underline-highlight">together</span>.</h2>
+          <p>Keep track of what you have, what you owe, and what’s coming up.</p>
+          <ul class="money-grid" role="list">
+            <li>Accounts</li>
+            <li>Budgets</li>
+            <li>Savings</li>
+            <li>Upcoming Bills</li>
+            <li>Transfers</li>
+            <li>Debts</li>
           </ul>
         </div>
+        <img class="feature-mockup" src="assets/money-management-image.png"
+          alt="Kuwenta’s plans, accounts, and transaction history screens" width="1080" height="1468" loading="lazy">
+      </section>
 
-        <!-- Mockups -->
-        <img class="phone-mockup-screen" id="preview" src="assets/hero-image.png"
-          alt="Kuwenta’s dashboard on a phone with Kuwe peeking out beside it" width="1148" height="1491">
-      </div>
-    </section>
+      <section class="container page-section spotlight spotlight-reverse" id="monthly-recap" aria-labelledby="recap-title">
+        <div class="feature-copy">
+          <p class="feature-label">Monthly Recap</p>
+          <h2 id="recap-title">How did your <span class="underline-highlight">month</span> go?</h2>
+          <p>Look back on what you earned, what you spent, and what changed in a visual recap you can keep or share.</p>
+        </div>
+        <img class="feature-mockup" src="assets/monthly-review-image.png"
+          alt="Three monthly recap screens showing totals, top categories, and insights" width="1080" height="1305" loading="lazy">
+      </section>
 
-    <!-- Two Meanings -->
-    <section class="container page-section meanings" id="meanings" aria-labelledby="meanings-title">
-      <h2 id="meanings-title">One word. Two meanings.</h2>
-      <p><span lang="fil">Kuwenta</span> (koo-WEN-ta) is a Filipino word that means both <strong>calculation</strong> and <strong>value</strong>. See how much money you have and understand what it means to you.</p>
-    </section>
+    </main>
+  </div>
 
-    <!-- Keep the text first in the HTML so it stays above each mockup on mobile. -->
-    <section class="container page-section spotlight" id="features" aria-labelledby="visuals-title">
-      <div class="feature-copy">
-        <p class="feature-label">Visual Dashboard</p>
-        <h2 id="visuals-title">See your money clearly.</h2>
-        <p>See where your money goes with charts, spending heatmaps, and summaries of your income, expenses, and balances.</p>
-      </div>
-      <img class="feature-mockup" src="assets/visual-focus-image.png"
-        alt="Three Kuwenta screens showing charts, a spending heatmap, and financial summaries" width="1796" height="1700" loading="lazy">
-    </section>
-
-    <section class="container page-section spotlight spotlight-reverse" aria-labelledby="insights-title">
-      <div class="feature-copy">
-        <p class="feature-label">Financial Insights</p>
-        <h2 id="insights-title">Numbers with meaning.</h2>
-        <p>See what changed in your spending and why it matters. Kuwenta calculates insights from your recorded transactions.</p>
-      </div>
-      <img class="feature-mockup" src="assets/insights-focus-image.png"
-        alt="Kuwenta’s insights list and a detailed savings goal insight" width="1365" height="1624" loading="lazy">
-    </section>
-
-    <section class="container page-section spotlight" aria-labelledby="customize-title">
-      <div class="feature-copy">
-        <p class="feature-label">Customizable Dashboard</p>
-        <h2 id="customize-title">See what matters to you.</h2>
-        <p>Choose the charts and summaries you want, then arrange them to suit how you check your money.</p>
-      </div>
-      <img class="feature-mockup" src="assets/customize-visual-image.png"
-        alt="Kuwenta’s dashboard customization controls and chart choices" width="1419" height="1600" loading="lazy">
-    </section>
-
-    <section class="container page-section spotlight spotlight-reverse" aria-labelledby="quick-entry-title">
-      <div class="feature-copy">
-        <p class="feature-label">Quick Entry</p>
-        <h2 id="quick-entry-title">Less typing. Easier tracking.</h2>
-        <p>Type “Jeep 20 cash,” then review the suggested amount, category, and account before saving.</p>
-      </div>
-      <img class="feature-mockup" src="assets/quick-entry-image.png"
-        alt="A Quick Entry input screen beside the expense review form" width="1080" height="1714" loading="lazy">
-    </section>
-
-    <section class="container page-section spotlight" aria-labelledby="management-title">
-      <div class="feature-copy">
-        <p class="feature-label">Money Management</p>
-        <h2 id="management-title">All your money, together.</h2>
-        <p>Keep track of what you have, what you owe, and what’s coming up.</p>
-        <ul class="money-grid">
-          <li>Accounts</li>
-          <li>Budgets</li>
-          <li>Savings</li>
-          <li>Upcoming Bills</li>
-          <li>Transfers</li>
-          <li>Debts</li>
-        </ul>
-      </div>
-      <img class="feature-mockup" src="assets/money-management-image.png"
-        alt="Kuwenta’s plans, accounts, and transaction history screens" width="1080" height="1468" loading="lazy">
-    </section>
-
-    <section class="container page-section spotlight spotlight-reverse" aria-labelledby="recap-title">
-      <div class="feature-copy">
-        <p class="feature-label">Monthly Recap</p>
-        <h2 id="recap-title">How did your month go?</h2>
-        <p>Look back on what you earned, what you spent, and what changed in a visual recap you can keep or share.</p>
-      </div>
-      <img class="feature-mockup" src="assets/monthly-review-image.png"
-        alt="Three monthly recap screens showing totals, top categories, and insights" width="1080" height="1305" loading="lazy">
-    </section>
-
+  <footer>
     <!--
       Lucide icons: https://lucide.dev/
       ISC License
@@ -177,7 +188,7 @@
     <section class="closing page-section" id="early-access" aria-labelledby="closing-title">
       <div class="container">
         <figure class="early-access-kuwe" id="meet-kuwe">
-          <img src="assets/kuwe-app-icon.png" alt="" width="80" height="80" loading="lazy">
+          <img src="assets/kuwe-app-icon.png" alt="" width="150" height="150" loading="lazy">
           <figcaption>Meet Kuwe, your wallet companion.</figcaption>
         </figure>
         <p class="feature-label">Coming soon on Android</p>
@@ -187,52 +198,71 @@
         <p class="early-access-status">Early access coming soon</p>
       </div>
     </section>
-  </main>
+    <div class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <a class="brand" href="#home">
+              Kuwenta
+            </a>
+          </div>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <a class="brand" href="#home">
-            <img class="app-icon" src="assets/kuwe-app-icon.png" alt="" width="40" height="40" loading="lazy">
-            Kuwenta
-          </a>
-          <p>Understand your money and the value of every peso.</p>
-          <p lang="fil"><strong>Kahit maliit, may kuwenta.</strong></p>
+          <nav aria-labelledby="footer-explore-title">
+            <h2 id="footer-explore-title">Explore</h2>
+            <ul>
+              <li><a href="#hero-title">Home</a></li>
+              <li><a href="#features">Features</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-support">
+            <h2>Support</h2>
+            <!-- Add the official destinations when these resources are available. -->
+            <ul>
+              <li>Contact</li>
+              <li>Privacy Policy</li>
+              <li>Terms of Use</li>
+            </ul>
+            <p>Coming soon.</p>
+          </div>
         </div>
 
-        <nav aria-labelledby="footer-explore-title">
-          <h2 id="footer-explore-title">Explore</h2>
-          <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#meet-kuwe">Meet Kuwe</a></li>
-            <li><a href="#early-access">Early Access</a></li>
-          </ul>
-        </nav>
-
-        <div class="footer-support">
-          <h2>Support</h2>
-          <!-- Add the official destinations when these resources are available. -->
-          <ul>
-            <li>Contact</li>
-            <li>Privacy Policy</li>
-            <li>Terms of Use</li>
-          </ul>
-          <p>Coming soon.</p>
+        <div class="footer-bottom">
+          <p>© 2026 Kuwenta.</p>
+          <p>
+            <svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+            </svg>
+            Made in the Philippines.
+          </p>
         </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Kuwenta.</p>
-        <p>
-          <svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-          </svg>
-          Made in the Philippines.
-        </p>
       </div>
     </div>
   </footer>
+
+  <script>
+    const featureLinks = [...document.querySelectorAll('.feature-links a')];
+    let currentFeature;
+
+    // Track the section at the same offset used by the anchor links.
+    function updateCurrentFeature() {
+      const readingLine = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
+      const nextFeature = featureLinks.find((link) => {
+        const section = document.querySelector(link.hash).getBoundingClientRect();
+        return section.top <= readingLine && section.bottom > readingLine;
+      });
+
+      if (nextFeature === currentFeature) return;
+
+      currentFeature?.removeAttribute('aria-current');
+      nextFeature?.setAttribute('aria-current', 'location');
+      currentFeature = nextFeature;
+    }
+
+    window.addEventListener('scroll', updateCurrentFeature, { passive: true });
+    window.addEventListener('resize', updateCurrentFeature);
+    updateCurrentFeature();
+  </script>
 </body>
 
 </html>

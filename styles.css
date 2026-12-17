@@ -3,13 +3,15 @@
   --color-primary: #76B946;
   --color-secondary: #B9D98D;
   --color-dark-green: #3E692A;
+  --color-deep-green: #315421;
+  --color-soft-green: #E8EFDF;
   --color-cream: #F4EBD7;
   --color-accent: #E9B84A;
   --color-background: #F8F7F3;
   --color-forest: #243D2B;
   --color-muted: #4D6554;
   --color-white: #fff;
-  --font-body: "Plus Jakarta Sans", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Trebuchet MS", system-ui, sans-serif;
   --font-size-small: 0.875rem;
   --font-size-body: 1rem;
   --font-size-subline: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
@@ -31,6 +33,7 @@
   --space-8: 4rem;
   --radius-card: 1rem;
   --radius-button: 99rem;
+  --transition-interaction: 180ms ease-out;
 }
 
 /* Page defaults */
@@ -39,7 +42,7 @@
 }
 
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 9.5rem;
 }
 
 body {
@@ -55,7 +58,7 @@ a {
 
 a:focus-visible {
   outline: 2px solid var(--color-dark-green);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 
 /* Shared page width */
@@ -75,12 +78,42 @@ a:focus-visible {
 }
 
 .navigation {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-height: var(--space-8);
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
   font-weight: 700;
+}
+
+/* Show all six feature links in two rows on smaller screens. */
+.feature-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.feature-links a {
+  display: block;
+  padding-left: var(--space-2);
+  border-radius: var(--space-1);
+  font-weight: 600;
+  font-size: 12px;
+  text-decoration: underline 2px transparent;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.3em;
+  transition: color var(--transition-interaction), text-decoration-color var(--transition-interaction);
+}
+
+.feature-links a[aria-current="location"] {
+  color: var(--color-deep-green);
+  text-decoration-color: var(--color-dark-green);
+}
+
+.nav-full {
+  display: none;
 }
 
 .brand {
@@ -124,12 +157,6 @@ a:focus-visible {
   text-align: left;
 }
 
-.hero-label {
-  margin: 0 0 var(--space-2);
-  color: var(--color-muted);
-  font-size: var(--font-size-small);
-}
-
 .hero h1 {
   margin: 0;
   color: var(--color-dark-green);
@@ -141,11 +168,15 @@ a:focus-visible {
 /* Use this on a span to highlight a word or short phrase. */
 .word-highlight {
   display: inline-block;
-  padding-inline: 0.3em;
+  padding-inline: 0.5em;
   border-radius: var(--radius-button);
   background-color: var(--color-dark-green);
   color: var(--color-cream);
   white-space: nowrap;
+}
+
+.underline-highlight {
+  border-bottom: 0.125em solid var(--color-accent);
 }
 
 .hero-subline {
@@ -195,6 +226,8 @@ a:focus-visible {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background-color var(--transition-interaction),
+    box-shadow var(--transition-interaction), transform var(--transition-interaction);
 }
 
 .button-outline {
@@ -202,12 +235,31 @@ a:focus-visible {
   color: var(--color-forest);
 }
 
-a.button:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .feature-links a:not([aria-current]):hover {
+    color: var(--color-dark-green);
+    text-decoration-color: var(--color-primary);
+  }
+
+  .button:hover {
+    background: var(--color-deep-green);
+    box-shadow: 0 3px 8px rgb(36 61 43 / 18%);
+    transform: translateY(-2px);
+  }
+
+  .button-outline:hover {
+    background: var(--color-soft-green);
+  }
 }
 
-a.button:hover:not(.button-outline) {
-  text-decoration-color: var(--color-accent);
+.button:active {
+  background: var(--color-deep-green);
+  box-shadow: none;
+  transform: scale(0.98);
+}
+
+.button-outline:active {
+  background: var(--color-secondary);
 }
 
 /* Section headings and the compact brand story */
@@ -228,7 +280,7 @@ a.button:hover:not(.button-outline) {
 }
 
 .meanings p {
-  max-width: 54ch;
+  max-width: 80ch;
   margin: 0 auto;
   color: var(--color-muted);
 }
@@ -273,6 +325,36 @@ a.button:hover:not(.button-outline) {
   margin-inline: auto;
 }
 
+#quick-entry .feature-mockup {
+  max-width: 44rem;
+  max-height: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone-mockup-screen,
+  .feature-mockup {
+    animation: mockup-float 4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .feature-links a {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+}
+
+@keyframes mockup-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 .kuwe-preview {
   max-width: 12rem;
   border-radius: var(--radius-card);
@@ -286,13 +368,13 @@ a.button:hover:not(.button-outline) {
   margin: var(--space-3) 0 0;
   padding: 0;
   list-style: none;
+  text-align: center;
 }
 
 .money-grid li {
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-card);
-  background: var(--color-cream);
-  font-weight: 600;
+  border-radius: var(--space-1);
+  background: var(--color-soft-green);
 }
 
 /* Product assurance */
@@ -390,11 +472,6 @@ a.button:hover:not(.button-outline) {
   outline-color: var(--color-secondary);
 }
 
-.footer-brand p {
-  max-width: 34ch;
-  margin: var(--space-1) 0 0;
-}
-
 .site-footer h2 {
   margin: 0 0 var(--space-1);
   color: var(--color-secondary);
@@ -468,5 +545,35 @@ a.button:hover:not(.button-outline) {
 
   .footer-content {
     grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--space-8);
+  }
+
+  #quick-entry {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+
+  .feature-links {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .nav-short {
+    display: none;
+  }
+
+  .nav-full {
+    display: inline;
   }
 }
