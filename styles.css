@@ -42,7 +42,7 @@
 }
 
 html {
-  scroll-padding-top: 9.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -56,7 +56,8 @@ a {
   color: var(--color-forest);
 }
 
-a:focus-visible {
+a:focus-visible,
+.nav-toggle:focus-visible {
   outline: 2px solid var(--color-dark-green);
   outline-offset: 2px;
 }
@@ -78,15 +79,46 @@ a:focus-visible {
 }
 
 .navigation {
+  position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-1);
+  min-height: var(--space-8);
   padding-block: var(--space-1);
   font-weight: 700;
 }
 
-/* Show all six feature links in two rows on smaller screens. */
+.nav-toggle {
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-button);
+  background: var(--color-background);
+  color: var(--color-dark-green);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-toggle::after {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-start: var(--space-1);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  vertical-align: 0.2em;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.nav-toggle[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+
 .feature-links {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
@@ -112,8 +144,32 @@ a:focus-visible {
   text-decoration-color: var(--color-dark-green);
 }
 
-.nav-full {
-  display: none;
+/* Collapse the feature list on smaller screens once JavaScript is ready. */
+@media (width < 64rem) {
+  .nav-toggle:not([hidden])[aria-expanded="false"] + .feature-links {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded="true"] + .feature-links {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: var(--space-2);
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    width: min(18rem, calc(100% - var(--space-4)));
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    padding: var(--space-1);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+    text-align: start;
+  }
+
+  .nav-toggle[aria-expanded="true"] + .feature-links a {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-body);
+  }
 }
 
 .brand {
@@ -333,7 +389,7 @@ a:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .phone-mockup-screen,
   .feature-mockup {
-    animation: mockup-float 4s ease-in-out infinite;
+    animation: mockup-float 3s ease-in-out infinite;
   }
 }
 
@@ -516,6 +572,82 @@ a:focus-visible {
   color: var(--color-secondary);
 }
 
+/* Give the mobile hero breathing room below the navigation. */
+@media (width < 48rem) {
+  .hero {
+    padding-top: var(--space-8);
+  }
+
+  .hero-layout {
+    gap: var(--space-4);
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 30rem;
+    text-align: center;
+  }
+
+  .hero-subline {
+    max-width: 38ch;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+    max-width: 24rem;
+    margin: var(--space-3) auto 0;
+  }
+
+  .hero-actions .button {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-1);
+    font-size: var(--font-size-small);
+  }
+
+  .hero-trust {
+    justify-content: center;
+    gap: var(--space-1) var(--space-2);
+    margin-bottom: 0;
+  }
+
+  .meanings,
+  .spotlight {
+    padding-block: var(--space-4);
+  }
+
+  .feature-copy {
+    width: 100%;
+  }
+
+  .spotlight {
+    justify-items: center;
+    gap: var(--space-2);
+  }
+
+  .money-grid {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .footer-content {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-brand .brand {
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
 /* Alternate mockup placement on wider screens. */
 @media (min-width: 48rem) {
   .hero {
@@ -540,7 +672,7 @@ a:focus-visible {
   }
 
   .assurance-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-content {
@@ -549,10 +681,14 @@ a:focus-visible {
 }
 
 @media (min-width: 64rem) {
-  html {
-    scroll-padding-top: 5rem;
+  .assurance-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .container-hero {
+    max-width: var(--width-showcase);
+  }
+  
   .navigation {
     display: flex;
     align-items: center;
@@ -569,11 +705,7 @@ a:focus-visible {
     gap: var(--space-2);
   }
 
-  .nav-short {
+  .nav-toggle {
     display: none;
-  }
-
-  .nav-full {
-    display: inline;
   }
 }
