@@ -332,12 +332,7 @@ a:focus-visible,
 }
 
 .meanings {
-  padding-block: var(--space-4);
   text-align: center;
-}
-
-.meanings + .spotlight {
-  padding-block-start: var(--space-4);
 }
 
 .meanings p {
@@ -596,6 +591,10 @@ a:focus-visible,
     gap: var(--space-1);
     max-width: 24rem;
     margin: var(--space-3) auto 0;
+  }
+
+  .meanings {
+    margin: 0 0 5rem 0;
   }
 
   .hero-actions .button {
