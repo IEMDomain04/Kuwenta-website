@@ -291,7 +291,7 @@ a:focus-visible,
   color: var(--color-forest);
 }
 
-@media (hover: hover) {
+@media (any-hover: hover) {
   .feature-links a:not([aria-current]):hover {
     color: var(--color-dark-green);
     text-decoration-color: var(--color-primary);
