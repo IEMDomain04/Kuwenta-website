@@ -199,7 +199,7 @@ a:focus-visible,
 }
 
 .hero {
-  padding-block: var(--space-4) var(--space-6);
+  padding-block: var(--space-4);
 }
 
 .hero-layout {
@@ -332,7 +332,12 @@ a:focus-visible,
 }
 
 .meanings {
+  padding-block: var(--space-4);
   text-align: center;
+}
+
+.meanings + .spotlight {
+  padding-block-start: var(--space-4);
 }
 
 .meanings p {
@@ -607,7 +612,6 @@ a:focus-visible,
     margin-bottom: 0;
   }
 
-  .meanings,
   .spotlight {
     padding-block: var(--space-4);
   }
@@ -644,7 +648,7 @@ a:focus-visible,
 /* Alternate mockup placement on wider screens. */
 @media (min-width: 48rem) {
   .hero {
-    padding-block: var(--space-8);
+    padding-block-start: var(--space-8);
   }
 
   .hero-layout {
