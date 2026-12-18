@@ -371,19 +371,12 @@ a:focus-visible,
   font-size: var(--font-size-feature-copy);
 }
 
+/* The feature mockups share a square transparent canvas. */
 .feature-mockup {
   display: block;
-  width: 100%;
-  max-width: 35rem;
-  max-height: 40rem;
+  width: min(100%, 35rem);
   height: auto;
-  object-fit: contain;
   margin-inline: auto;
-}
-
-#quick-entry .feature-mockup {
-  max-width: 44rem;
-  max-height: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -694,10 +687,6 @@ a:focus-visible,
     align-items: center;
     justify-content: space-between;
     min-height: var(--space-8);
-  }
-
-  #quick-entry {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
   }
 
   .feature-links {
