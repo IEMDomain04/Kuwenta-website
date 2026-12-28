@@ -6,7 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
     content="Kuwenta is a personal finance app that helps you understand your money with clear visuals and useful insights.">
+  <meta name="theme-color" content="#F4EBD7">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kuwenta">
+  <meta property="og:title" content="Kuwenta | See your Money">
+  <meta property="og:description"
+    content="Kuwenta is a personal finance app that helps you understand your money with clear visuals and useful insights.">
+  <!-- Add og:url and og:image with absolute URLs once the public domain is confirmed. -->
   <title>Kuwenta | See your Money</title>
+  <link rel="icon" type="image/webp" href="assets/kuwe-app-icon.webp">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,13 +31,13 @@
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="feature-links" hidden>Features</button>
         <ul class="feature-links" id="feature-links">
-          <li><a href="#features">Visual Dashboard</a></li>
-          <li><a href="#insights">Financial Insights</a></li>
-          <li><a href="#customize">Customizable Dashboard</a></li>
+          <li><a href="#features">Dashboard</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#customize">Customize</a></li>
           <li><a href="#quick-entry">Quick Entry</a></li>
-          <li><a href="#money-management">Money Management</a></li>
-          <li><a href="#monthly-recap">Monthly Recap</a></li>
-          <li class="nav-download"><a class="button" href="#early-access">Download</a></li>
+          <li><a href="#money-management">Accounts</a></li>
+          <li><a href="#monthly-recap">Recap</a></li>
+          <li class="nav-download"><a class="button" href="#early-access">Get the beta</a></li>
         </ul>
       </nav>
     </header>
@@ -47,7 +55,7 @@
 
             <!-- Hero Actions -->
             <div class="hero-actions">
-              <a class="button" href="#early-access">Early access</a>
+              <a class="button" href="#early-access">Try Android beta</a>
               <a class="button button-outline" href="#features">See how it works</a>
             </div>
 
@@ -66,7 +74,7 @@
       </section>
 
       <!-- Two Meanings -->
-      <section class="container page-section meanings" id="meanings" aria-labelledby="meanings-title">
+      <section class="container page-section section-band meanings" id="meanings" aria-labelledby="meanings-title">
         <h2 id="meanings-title">One word. Two meanings.</h2>
         <p><span lang="fil">Kuwenta</span> (koo-WEN-ta) is a Filipino word that means both <span class="underline-highlight"><strong>calculation</strong></span> and <span class="underline-highlight"><strong>value</strong></span>. <br>See how much money you have and understand what it means to you.</p>
       </section>
@@ -82,40 +90,40 @@
           alt="Three Kuwenta screens showing charts, a spending heatmap, and financial summaries" width="1400" height="1400" loading="lazy">
       </section>
 
-      <section class="container page-section spotlight spotlight-reverse" id="insights" aria-labelledby="insights-title">
+      <section class="container page-section section-band spotlight spotlight-reverse" id="insights" aria-labelledby="insights-title">
         <div class="feature-copy">
           <p class="feature-label">Financial Insights</p>
-          <h2 id="insights-title">Numbers with <span class="underline-highlight">meaning</span>.</h2>
+          <h2 id="insights-title">Numbers with meaning.</h2>
           <p>See what changed in your spending and why it matters. Kuwenta calculates insights from your recorded transactions.</p>
         </div>
-        <img class="feature-mockup" src="assets/insights-focus-image-web.webp"
+        <img class="feature-mockup soft-edges" src="assets/insights-focus-image-web.webp"
           alt="Kuwenta’s insights list and a detailed savings goal insight" width="1400" height="1400" loading="lazy">
       </section>
 
       <section class="container page-section spotlight" id="customize" aria-labelledby="customize-title">
         <div class="feature-copy">
           <p class="feature-label">Customizable Dashboard</p>
-          <h2 id="customize-title">See what <span class="underline-highlight">matters</span> to you.</h2>
+          <h2 id="customize-title">See what matters to you.</h2>
           <p>Choose the charts and summaries you want, then arrange them to suit how you check your money.</p>
         </div>
-        <img class="feature-mockup" src="assets/customize-visual-image-web.webp"
+        <img class="feature-mockup soft-edges" src="assets/customize-visual-image-web.webp"
           alt="Kuwenta’s dashboard customization controls and chart choices" width="1400" height="1400" loading="lazy">
       </section>
 
-      <section class="container page-section spotlight spotlight-reverse" id="quick-entry" aria-labelledby="quick-entry-title">
+      <section class="container page-section section-band spotlight spotlight-reverse" id="quick-entry" aria-labelledby="quick-entry-title">
         <div class="feature-copy">
           <p class="feature-label">Quick Entry</p>
-          <h2 id="quick-entry-title">Less typing. <span class="underline-highlight">Easier</span> tracking.</h2>
-          <p>Type “Jeep 20 cash,” then review the suggested amount, category, and account before saving.</p>
+          <h2 id="quick-entry-title">Less typing. Easier tracking.</h2>
+          <p>Type “Train 100 cash,” then review the suggested amount, category, and account before saving.</p>
         </div>
-        <img class="feature-mockup" src="assets/quick-entry-image-web.webp"
+        <img class="feature-mockup soft-edges" src="assets/quick-entry-image-web.webp"
           alt="A Quick Entry input screen beside the expense review form" width="1400" height="1400" loading="lazy">
       </section>
 
       <section class="container page-section spotlight" id="money-management" aria-labelledby="management-title">
         <div class="feature-copy">
           <p class="feature-label">Money Management</p>
-          <h2 id="management-title">All your money, <span class="underline-highlight">together</span>.</h2>
+          <h2 id="management-title">All your money, together.</h2>
           <p>Keep track of what you have, what you owe, and what’s coming up.</p>
           <ul class="money-grid" role="list">
             <li>Accounts</li>
@@ -130,7 +138,7 @@
           alt="Kuwenta’s plans, accounts, and transaction history screens" width="1400" height="1400" loading="lazy">
       </section>
 
-      <section class="container page-section spotlight spotlight-reverse" id="monthly-recap" aria-labelledby="recap-title">
+      <section class="container page-section section-band spotlight spotlight-reverse" id="monthly-recap" aria-labelledby="recap-title">
         <div class="feature-copy">
           <p class="feature-label">Monthly Recap</p>
           <h2 id="recap-title">How did your <span class="underline-highlight">month</span> go?</h2>
