@@ -414,6 +414,10 @@ a:focus-visible,
   .phone-mockup-screen {
     animation: mockup-float 3s ease-in-out infinite;
   }
+
+  .feature-mockup {
+    animation: mockup-float 2s ease-in-out infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
