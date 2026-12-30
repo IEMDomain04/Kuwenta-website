@@ -344,6 +344,35 @@ a:focus-visible,
   text-wrap: balance;
 }
 
+.privacy-policy {
+  max-width: 46rem;
+}
+
+.privacy-policy .button {
+  margin-bottom: var(--space-3);
+}
+
+.privacy-policy h1 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-dark-green);
+  font-size: var(--font-size-section);
+  line-height: 1.2;
+}
+
+.privacy-policy h2 {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: 1.25rem;
+}
+
+.privacy-policy p,
+.privacy-policy ul {
+  margin: 0 0 var(--space-2);
+}
+
+.privacy-policy li + li {
+  margin-top: var(--space-1);
+}
+
 /* Extend a section's background to the page edges without another wrapper. */
 .section-band {
   --band-color: var(--color-soft-green);
